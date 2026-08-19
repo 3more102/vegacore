@@ -30,6 +30,10 @@ jobs:
         run: python scripts/check_isa_consistency.py
       - name: Benchmarks
         run: python scripts/benchmark.py
+      - name: Bank-conflict timing study
+        run: python scripts/memory_benchmark.py
+      - name: Latency and scoreboard timing study
+        run: python scripts/timing_benchmark.py
       - name: Documentation links
         run: python scripts/check_links.py
       - name: Random regression
@@ -54,3 +58,7 @@ jobs:
         run: make rtl-test
       - name: RTL/model differential
         run: python verification/differential/compare.py
+      - name: Banked scratchpad standalone RTL test
+        run: make banked-rtl-test
+      - name: Dependency scoreboard standalone RTL test
+        run: make scoreboard-rtl-test

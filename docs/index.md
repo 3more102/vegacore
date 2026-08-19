@@ -18,3 +18,12 @@ VegaCore is documented as an end-to-end processor engineering platform.
 - [OpenROAD / SKY130](physical_design/openroad.md)
 - [Roadmap](roadmap.md)
 - [Tutorials](tutorials/01_quickstart.md)
+
+## V2.1 memory-system extension
+
+- [Banked scratchpad research extension](microarchitecture/memory_system.md)
+
+## V2 research extensions
+
+- [Banked memory system](microarchitecture/memory_system.md)
+- [Dependency scoreboard and multi-cycle timing](microarchitecture/scoreboard.md)

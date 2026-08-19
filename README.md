@@ -2,7 +2,7 @@
 
 **VegaCore is a configurable, GPU-inspired programmable SIMD/vector processor platform built as an end-to-end digital-hardware engineering project.** It connects a custom 32-bit ISA, executable Python reference model, assembler/disassembler, synthesizable SystemVerilog RTL, verification infrastructure, benchmark workloads, FPGA wrappers, synthesis scripts, and physical-design starter flows in one reproducible repository.
 
-> **Current status:** V2 development baseline (`2.0.0.dev0`). The Python/toolchain regression is executed and retained in `results/`. HDL simulation, formal proof, FPGA implementation, and ASIC physical implementation are only called PASS when the required external tool actually runs. No fabricated PPA, Fmax, DRC/LVS, GDS, or silicon result is claimed.
+> **Current status:** V2.2 development baseline (`2.2.0.dev0`). The Python/toolchain regression is executed and retained in `results/`. HDL simulation, formal proof, FPGA implementation, and ASIC physical implementation are only called PASS when the required external tool actually runs. No fabricated PPA, Fmax, DRC/LVS, GDS, or silicon result is claimed.
 
 ## Highlights
 
@@ -19,7 +19,7 @@
 - CSR/performance counters for cycles, retired instructions, vector/scalar mix, branches, memory operations, scheduler issues, and active compute-lane operations.
 - Two-pass assembler with labels, constants, pseudo-instructions, HEX/BIN/MIF output, and listings.
 - Disassembler and executable multi-context architectural model.
-- **39 Python regression cases**, eight checked-in examples, nine deterministic benchmarks, and deterministic random regression.
+- **62 Python regression cases**, eight checked-in examples, nine deterministic benchmarks, and deterministic random regression.
 - Directed RTL smoke test, RTL/model differential infrastructure, SVA, and two SymbiYosys harnesses.
 - Xilinx Vivado, Intel Quartus, Yosys, Synopsys Design Compiler, SDC, and OpenROAD-flow-scripts/SKY130 starter flows.
 - GitHub Actions, Docker, contribution/security policy, tutorials, and generated result evidence.
@@ -46,7 +46,7 @@ flowchart LR
   WB --> VRF
 ```
 
-The baseline is intentionally **single-issue and non-overlapped at the architectural level**. One selected context issues one instruction per model cycle. This keeps dependencies deterministic while leaving pipelining, scoreboarding, realistic memory banking, and long-latency execution as explicit next-stage engineering work rather than hidden claims.
+The baseline is intentionally **single-issue and non-overlapped at the architectural level**. One selected context issues one instruction per model cycle. This keeps dependencies deterministic while leaving pipeline integration, scoreboard-controlled retirement, realistic banked-memory back-pressure, and long-latency execution as explicit next-stage engineering work rather than hidden claims.
 
 ## Quick start
 
@@ -59,6 +59,8 @@ pip install -e '.[dev]'
 make test
 make demo
 make benchmark
+make memory-benchmark
+make timing-benchmark
 ```
 
 First commands a reviewer should run:
@@ -68,6 +70,8 @@ make help
 make test
 make demos
 make benchmark
+make memory-benchmark
+make timing-benchmark
 make verify-all
 ```
 
@@ -78,7 +82,7 @@ make verify-all
 The repository currently verifies in the packaging environment:
 
 - Python source compilation: PASS.
-- Python regression: **39/39 PASS**.
+- Python regression: **62/62 PASS**.
 - Eight checked-in examples assemble successfully.
 - Golden-model vector-add demo: PASS.
 - Nine deterministic architectural benchmarks: PASS.
@@ -87,6 +91,31 @@ The repository currently verifies in the packaging environment:
 - Local documentation-link check: PASS.
 
 External EDA/HDL steps are recorded as `NOT RUN` when the tool is absent. That distinction is deliberate.
+
+
+## V2.1 banked-memory research extension
+
+V2.1 adds a deterministic bank-conflict timing model and a standalone synthesizable banked scratchpad. The extension makes vector-memory bank aliasing explicit without pretending the default processor already contains a physically characterized multi-bank SRAM subsystem.
+
+```bash
+make memory-benchmark
+make banked-rtl-test   # requires Icarus Verilog
+```
+
+For the default 8-lane/8-bank study, unit-stride traffic is conflict-free in the analytical model, while stride-8 traffic maps every lane to one bank and requires eight service cycles. The generated CSV/JSON/Markdown evidence lives under `results/benchmarks/`.
+
+The new `vegacore_banked_scratchpad` block is standalone in V2.1. `vegacore_core.sv` intentionally still uses the legacy lane-parallel scratchpad; scheduler back-pressure and multi-cycle memory retirement are the next integration milestone. See [`docs/microarchitecture/memory_system.md`](docs/microarchitecture/memory_system.md).
+
+## V2.2 latency-aware scoreboard research extension
+
+V2.2 adds a deterministic multi-cycle issue model and a standalone synthesizable dependency scoreboard. The Python model combines fixed execution latency, scalar/vector RAW and WAW interlocks, and V2.1 bank-conflict-aware memory completion timing.
+
+```bash
+make timing-benchmark
+make scoreboard-rtl-test   # requires Icarus Verilog
+```
+
+The generated timing study is under `results/benchmarks/execution_timing_results.*`. The standalone `vegacore_dependency_scoreboard` is intentionally **not yet integrated into `vegacore_core.sv`**; the next step is to add explicit execute/completion state, writeback arbitration, and back-pressure before changing architectural retirement timing. See [`docs/microarchitecture/scoreboard.md`](docs/microarchitecture/scoreboard.md).
 
 ## Architectural benchmark example
 
@@ -168,8 +197,8 @@ The FPGA and ASIC flows are starter/integration flows. They require the target t
 ## Important limitations
 
 - No cache, MMU, virtual memory, coherent interconnect, privilege modes, precise exception machinery, speculative execution, or branch predictor.
-- Scratchpad behavior permits lane-parallel accesses and is **not** a characterized banked SRAM implementation.
-- Integer/vector operations have one architectural issue-cycle semantics in the model; that does not imply a one-cycle physical timing target is achievable after synthesis.
+- The integrated scratchpad still permits lane-parallel accesses; V2.1/V2.2 standalone timing/RTL research blocks are **not yet** the default processor memory path.
+- The architectural model retains one issue-cycle semantics. V2.2 adds a separate latency/scoreboard research model; this does not claim the default RTL core is already pipelined.
 - No floating point, gather/scatter, graphics rasterization, texture units, or commercial GPU ISA compatibility.
 - The design is a **GPU-inspired programmable SIMD/vector processor**, not a replacement for a production GPU.
 

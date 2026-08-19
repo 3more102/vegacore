@@ -1,0 +1,134 @@
+[
+  {
+    "banks": 4,
+    "lanes": 8,
+    "stride_words": 1,
+    "active_lanes": 8,
+    "service_cycles": 2,
+    "serialization_stall_cycles": 1,
+    "conflict_excess_accesses": 4,
+    "accesses_per_cycle": 4.0,
+    "bank_slot_efficiency": 1.0
+  },
+  {
+    "banks": 4,
+    "lanes": 8,
+    "stride_words": 2,
+    "active_lanes": 8,
+    "service_cycles": 4,
+    "serialization_stall_cycles": 3,
+    "conflict_excess_accesses": 6,
+    "accesses_per_cycle": 2.0,
+    "bank_slot_efficiency": 0.5
+  },
+  {
+    "banks": 4,
+    "lanes": 8,
+    "stride_words": 4,
+    "active_lanes": 8,
+    "service_cycles": 8,
+    "serialization_stall_cycles": 7,
+    "conflict_excess_accesses": 7,
+    "accesses_per_cycle": 1.0,
+    "bank_slot_efficiency": 0.25
+  },
+  {
+    "banks": 4,
+    "lanes": 8,
+    "stride_words": 8,
+    "active_lanes": 8,
+    "service_cycles": 8,
+    "serialization_stall_cycles": 7,
+    "conflict_excess_accesses": 7,
+    "accesses_per_cycle": 1.0,
+    "bank_slot_efficiency": 0.25
+  },
+  {
+    "banks": 8,
+    "lanes": 8,
+    "stride_words": 1,
+    "active_lanes": 8,
+    "service_cycles": 1,
+    "serialization_stall_cycles": 0,
+    "conflict_excess_accesses": 0,
+    "accesses_per_cycle": 8.0,
+    "bank_slot_efficiency": 1.0
+  },
+  {
+    "banks": 8,
+    "lanes": 8,
+    "stride_words": 2,
+    "active_lanes": 8,
+    "service_cycles": 2,
+    "serialization_stall_cycles": 1,
+    "conflict_excess_accesses": 4,
+    "accesses_per_cycle": 4.0,
+    "bank_slot_efficiency": 0.5
+  },
+  {
+    "banks": 8,
+    "lanes": 8,
+    "stride_words": 4,
+    "active_lanes": 8,
+    "service_cycles": 4,
+    "serialization_stall_cycles": 3,
+    "conflict_excess_accesses": 6,
+    "accesses_per_cycle": 2.0,
+    "bank_slot_efficiency": 0.25
+  },
+  {
+    "banks": 8,
+    "lanes": 8,
+    "stride_words": 8,
+    "active_lanes": 8,
+    "service_cycles": 8,
+    "serialization_stall_cycles": 7,
+    "conflict_excess_accesses": 7,
+    "accesses_per_cycle": 1.0,
+    "bank_slot_efficiency": 0.125
+  },
+  {
+    "banks": 16,
+    "lanes": 8,
+    "stride_words": 1,
+    "active_lanes": 8,
+    "service_cycles": 1,
+    "serialization_stall_cycles": 0,
+    "conflict_excess_accesses": 0,
+    "accesses_per_cycle": 8.0,
+    "bank_slot_efficiency": 0.5
+  },
+  {
+    "banks": 16,
+    "lanes": 8,
+    "stride_words": 2,
+    "active_lanes": 8,
+    "service_cycles": 1,
+    "serialization_stall_cycles": 0,
+    "conflict_excess_accesses": 0,
+    "accesses_per_cycle": 8.0,
+    "bank_slot_efficiency": 0.5
+  },
+  {
+    "banks": 16,
+    "lanes": 8,
+    "stride_words": 4,
+    "active_lanes": 8,
+    "service_cycles": 2,
+    "serialization_stall_cycles": 1,
+    "conflict_excess_accesses": 4,
+    "accesses_per_cycle": 4.0,
+    "bank_slot_efficiency": 0.25
+  },
+  {
+    "banks": 16,
+    "lanes": 8,
+    "stride_words": 8,
+    "active_lanes": 8,
+    "service_cycles": 4,
+    "serialization_stall_cycles": 3,
+    "conflict_excess_accesses": 6,
+    "accesses_per_cycle": 2.0,
+    "bank_slot_efficiency": 0.125
+  }
+]

@@ -10,9 +10,10 @@
 ## Microarchitecture
 
 1. Replace the non-overlapped baseline with explicit fetch/decode/execute/commit pipeline registers.
-2. Introduce multi-cycle vector multiply/MAC and scoreboard handling.
-3. Add ready/valid memory backpressure and a physically meaningful banked scratchpad.
-4. Add bank-conflict counters and software-visible profiling.
+2. Integrate the V2.2 dependency scoreboard with explicit execute/completion state and writeback arbitration.
+3. Integrate the V2.1 banked scratchpad through ready/valid memory backpressure and multi-cycle memory retirement.
+4. Pipeline vector multiply/MAC after real synthesis timing identifies the critical path.
+5. Add bank-conflict/stall counters and software-visible profiling.
 
 ## Implementation
 

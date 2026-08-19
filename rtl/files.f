@@ -6,6 +6,7 @@ rtl/vector/vector_alu.sv
 rtl/vector/mask_unit.sv
 rtl/vector/reduction_unit.sv
 rtl/scheduler/rr_scheduler.sv
+rtl/scheduler/dependency_scoreboard.sv
 rtl/memory/instruction_memory.sv
 rtl/memory/data_scratchpad.sv
 rtl/csr/perf_counters.sv

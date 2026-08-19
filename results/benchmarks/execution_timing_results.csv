@@ -1,0 +1,8 @@
+case,instructions,cycles,dependency_stalls,ipc
+independent_scalar_8,8,8,0,1.0
+scalar_mul_chain_8,8,24,14,0.333333
+vector_mul_add_chain_4,8,16,8,0.5
+vload_stride_1_then_use,2,2,0,1.0
+vload_stride_2_then_use,2,3,1,0.666667
+vload_stride_4_then_use,2,5,3,0.4
+vload_stride_8_then_use,2,9,7,0.222222

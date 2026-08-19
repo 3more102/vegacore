@@ -2,7 +2,7 @@
 
 ## 1. Project definition
 
-VegaCore V2 is a development baseline for a configurable programmable 32-bit SIMD/vector processor ecosystem. It is designed to demonstrate the full engineering path from ISA and software tooling through executable reference semantics, synthesizable RTL, verification, FPGA integration, and ASIC-flow preparation.
+VegaCore V2.2 is a development baseline for a configurable programmable 32-bit SIMD/vector processor ecosystem. It is designed to demonstrate the full engineering path from ISA and software tooling through executable reference semantics, synthesizable RTL, verification, FPGA integration, and ASIC-flow preparation.
 
 It is intentionally described as **GPU-inspired**, not as a graphics GPU or a production CPU/GPU replacement.
 
@@ -22,16 +22,17 @@ The ISA includes scalar ALU/control/memory, vector ALU, vector-scalar operations
 
 The RTL is partitioned into decoder, scalar ALU, vector-lane/vector-ALU, mask unit, reduction unit, round-robin scheduler, instruction memory, data scratchpad, performance counters, processor core, and top-level integration. The current mechanical source statistics are retained in [`results/design_statistics.md`](results/design_statistics.md).
 
-The scratchpad is a behavioral lane-parallel memory model. It should not be interpreted as a characterized SRAM banking implementation. Vector multiply/MAC and other operations are architecturally one issue-cycle operations in the baseline; physical one-cycle timing feasibility is not assumed.
+The default integrated scratchpad is a behavioral lane-parallel memory model. It should not be interpreted as a characterized SRAM banking implementation. V2.1 additionally includes a standalone bank-conflict-aware scratchpad RTL block plus a deterministic analytical timing model. V2.2 adds a standalone dependency-scoreboard RTL block and a latency-aware analytical issue model for RAW/WAW interlocks and multi-cycle completion. The standalone block services at most one access per bank per cycle and serializes bank conflicts, but it is not yet wired into the default processor core. Vector multiply/MAC and other operations are architecturally one issue-cycle operations in the baseline; physical one-cycle timing feasibility is not assumed.
 
 ## 5. Verification evidence
 
 The current packaging environment executes and retains:
 
-- 39 Python tests,
+- 62 Python tests,
 - eight example assemblies,
 - golden-model demo,
-- nine deterministic benchmark workloads,
+- nine deterministic architectural benchmark workloads,
+- deterministic bank-conflict timing sweep across 4/8/16 banks and strides 1/2/4/8,
 - deterministic random model regression,
 - local documentation-link validation,
 - Python/SystemVerilog opcode consistency.
@@ -59,4 +60,4 @@ No proprietary PDK/tool/library content is distributed. No FPGA Fmax/utilization
 
 ## 8. Next engineering milestones
 
-The highest-value next steps are to run Verilator/Icarus in a pinned CI environment, retain successful formal proofs, replace the scratchpad with a banked ready/valid memory system, pipeline long arithmetic paths based on real synthesis timing, sweep lane configurations on FPGA/ASIC targets, add DFT/scan, and retain full physical-design evidence through signoff-style checks.
+The highest-value next steps are to run Verilator/Icarus in a pinned CI environment, retain successful formal proofs, integrate the standalone banked scratchpad and dependency scoreboard into the core with explicit completion/writeback arbitration and scheduler back-pressure, pipeline long arithmetic paths based on real synthesis timing, sweep lane configurations on FPGA/ASIC targets, add DFT/scan, and retain full physical-design evidence through signoff-style checks.

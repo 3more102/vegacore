@@ -1,5 +1,5 @@
 # Design statistics
 
-- SystemVerilog source files: 13
-- Synthesizable modules: 12
-- SystemVerilog lines under `rtl/`: 546
+- SystemVerilog source files: 15
+- Synthesizable modules: 14
+- SystemVerilog lines under `rtl/`: 713

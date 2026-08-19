@@ -1,0 +1,51 @@
+[
+  {
+    "case": "independent_scalar_8",
+    "instructions": 8,
+    "cycles": 8,
+    "dependency_stalls": 0,
+    "ipc": 1.0
+  },
+  {
+    "case": "scalar_mul_chain_8",
+    "instructions": 8,
+    "cycles": 24,
+    "dependency_stalls": 14,
+    "ipc": 0.333333
+  },
+  {
+    "case": "vector_mul_add_chain_4",
+    "instructions": 8,
+    "cycles": 16,
+    "dependency_stalls": 8,
+    "ipc": 0.5
+  },
+  {
+    "case": "vload_stride_1_then_use",
+    "instructions": 2,
+    "cycles": 2,
+    "dependency_stalls": 0,
+    "ipc": 1.0
+  },
+  {
+    "case": "vload_stride_2_then_use",
+    "instructions": 2,
+    "cycles": 3,
+    "dependency_stalls": 1,
+    "ipc": 0.666667
+  },
+  {
+    "case": "vload_stride_4_then_use",
+    "instructions": 2,
+    "cycles": 5,
+    "dependency_stalls": 3,
+    "ipc": 0.4
+  },
+  {
+    "case": "vload_stride_8_then_use",
+    "instructions": 2,
+    "cycles": 9,
+    "dependency_stalls": 7,
+    "ipc": 0.222222
+  }
+]
