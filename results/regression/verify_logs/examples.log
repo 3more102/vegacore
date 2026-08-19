@@ -1,0 +1,9 @@
+dot_product.s: 9 words
+elementwise_mul.s: 8 words
+masked_add.s: 10 words
+reduction_sum.s: 6 words
+relu.s: 9 words
+saxpy.s: 10 words
+scalar_loop.s: 15 words
+vector_add.s: 8 words
+$ /opt/pyvenv/bin/python3 scripts/build_examples.py

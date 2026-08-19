@@ -1,0 +1,16 @@
+set_global_assignment -name TOP_LEVEL_ENTITY vegacore_fpga_top
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/packages/vegacore_pkg.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/frontend/decoder.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/core/scalar_alu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/vector/vector_lane.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/vector/vector_alu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/vector/mask_unit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/vector/reduction_unit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/scheduler/rr_scheduler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/memory/instruction_memory.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/memory/data_scratchpad.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/csr/perf_counters.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/core/vegacore_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/top/vegacore_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE fpga/common/vegacore_fpga_top.sv
+# Set DEVICE and PIN assignments for the target board before compilation.

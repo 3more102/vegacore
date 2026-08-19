@@ -1,0 +1,7 @@
+# Design statistics
+
+- SystemVerilog source files: 13
+- Synthesizable modules: 12
+- SystemVerilog lines under `rtl/`: 546
+
+$ /opt/pyvenv/bin/python3 scripts/design_stats.py

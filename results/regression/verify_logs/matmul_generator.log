@@ -1,0 +1,2 @@
+generated 514 instructions and 192 data words
+$ /opt/pyvenv/bin/python3 scripts/gen_matmul.py

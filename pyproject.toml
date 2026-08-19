@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vegacore"
+version = "2.0.0.dev0"
+description = "GPU-inspired programmable SIMD/vector processor toolchain and reference model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Omar Islam"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+vegacore-asm = "assembler.assembler:main"
+vegacore-sim = "model.golden_model:main"
+vegacore-disasm = "vegacore_disasm:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*", "model*", "assembler*"]
+
+[tool.pytest.ini_options]
+testpaths = ["verification/tests"]

@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible VegaCore defect
+title: "[BUG] "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Include command, program, seed, configuration, and relevant log.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, simulator/EDA versions, NUM_LANES/NUM_VREGS when relevant.

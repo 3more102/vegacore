@@ -1,0 +1,13 @@
+rtl/packages/vegacore_pkg.sv
+rtl/frontend/decoder.sv
+rtl/core/scalar_alu.sv
+rtl/vector/vector_lane.sv
+rtl/vector/vector_alu.sv
+rtl/vector/mask_unit.sv
+rtl/vector/reduction_unit.sv
+rtl/scheduler/rr_scheduler.sv
+rtl/memory/instruction_memory.sv
+rtl/memory/data_scratchpad.sv
+rtl/csr/perf_counters.sv
+rtl/core/vegacore_core.sv
+rtl/top/vegacore_top.sv

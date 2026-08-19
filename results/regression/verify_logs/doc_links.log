@@ -1,0 +1,2 @@
+PASS: local Markdown links resolve
+$ /opt/pyvenv/bin/python3 scripts/check_links.py

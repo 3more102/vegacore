@@ -1,0 +1,6 @@
+# Copy to pins.xdc and replace PACKAGE_PIN values for your board.
+#set_property PACKAGE_PIN <CLK_PIN> [get_ports clk]
+#set_property IOSTANDARD LVCMOS33 [get_ports clk]
+#create_clock -period 10.000 [get_ports clk]
+#set_property PACKAGE_PIN <RESET_PIN> [get_ports reset_n]
+#set_property PACKAGE_PIN <LED0_PIN> [get_ports {led[0]}]

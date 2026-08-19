@@ -1,0 +1,9 @@
+0000: MOVI R1, 0
+0001: MOVI R2, 8
+0002: MOVI R3, 16
+0003: VLD V0, [R1]
+0004: VLD V1, [R2]
+0005: VADD V2, V0, V1
+0006: VST V2, [R3]
+0007: HALT
+$ /opt/pyvenv/bin/python3 -m vegacore_disasm build/vector_add.hex --addresses

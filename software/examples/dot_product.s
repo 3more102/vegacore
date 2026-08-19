@@ -1,0 +1,10 @@
+# dot(A,B) -> memory[16]
+MOVI R1, 0
+MOVI R2, 8
+MOVI R4, 16
+VLD V0, [R1]
+VLD V1, [R2]
+VMUL V2, V0, V1
+VREDSUM R3, V2
+ST R3, [R4]
+HALT

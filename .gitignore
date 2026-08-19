@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+build/
+*.vcd
+*.vvp
+*.jou
+*.log
+.DS_Store
+verification/formal/*/engine_*/
+verification/formal/*/model/
+
+# Retain generated verification evidence
+!results/regression/verify_logs/*.log

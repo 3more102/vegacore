@@ -1,0 +1,11 @@
+# C = alpha*A + B, alpha=2
+MOVI R1, 0
+MOVI R2, 8
+MOVI R3, 16
+MOVI R4, 2
+VLD   V0, [R1]
+VLD   V1, [R2]
+VSMUL V2, V0, R4
+VADD  V3, V2, V1
+VST   V3, [R3]
+HALT

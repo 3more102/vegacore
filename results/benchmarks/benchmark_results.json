@@ -1,0 +1,83 @@
+[
+  {
+    "benchmark": "vector_add_scalar",
+    "instructions": 78,
+    "model_cycles": 78,
+    "vector_inst": 0,
+    "scalar_inst": 78,
+    "active_lane_ops": 0,
+    "lane_utilization": 0.0
+  },
+  {
+    "benchmark": "vector_add_vector",
+    "instructions": 8,
+    "model_cycles": 8,
+    "vector_inst": 4,
+    "scalar_inst": 4,
+    "active_lane_ops": 8,
+    "lane_utilization": 1.0
+  },
+  {
+    "benchmark": "saxpy_vector",
+    "instructions": 10,
+    "model_cycles": 10,
+    "vector_inst": 5,
+    "scalar_inst": 5,
+    "active_lane_ops": 16,
+    "lane_utilization": 1.0
+  },
+  {
+    "benchmark": "dot_product_vector",
+    "instructions": 9,
+    "model_cycles": 9,
+    "vector_inst": 4,
+    "scalar_inst": 5,
+    "active_lane_ops": 16,
+    "lane_utilization": 1.0
+  },
+  {
+    "benchmark": "fir_filter_vector",
+    "instructions": 45,
+    "model_cycles": 45,
+    "vector_inst": 21,
+    "scalar_inst": 24,
+    "active_lane_ops": 40,
+    "lane_utilization": 0.5
+  },
+  {
+    "benchmark": "relu_vector",
+    "instructions": 9,
+    "model_cycles": 9,
+    "vector_inst": 5,
+    "scalar_inst": 4,
+    "active_lane_ops": 20,
+    "lane_utilization": 0.8333333333333334
+  },
+  {
+    "benchmark": "elementwise_mul",
+    "instructions": 8,
+    "model_cycles": 8,
+    "vector_inst": 4,
+    "scalar_inst": 4,
+    "active_lane_ops": 8,
+    "lane_utilization": 1.0
+  },
+  {
+    "benchmark": "reduction_sum",
+    "instructions": 6,
+    "model_cycles": 6,
+    "vector_inst": 2,
+    "scalar_inst": 4,
+    "active_lane_ops": 8,
+    "lane_utilization": 1.0
+  },
+  {
+    "benchmark": "matmul8x8_vector",
+    "instructions": 514,
+    "model_cycles": 514,
+    "vector_inst": 256,
+    "scalar_inst": 258,
+    "active_lane_ops": 1024,
+    "lane_utilization": 1.0
+  }
+]

@@ -1,0 +1,10 @@
+benchmark,instructions,model_cycles,vector_inst,scalar_inst,active_lane_ops,lane_utilization
+vector_add_scalar,78,78,0,78,0,0.0
+vector_add_vector,8,8,4,4,8,1.0
+saxpy_vector,10,10,5,5,16,1.0
+dot_product_vector,9,9,4,5,16,1.0
+fir_filter_vector,45,45,21,24,40,0.5
+relu_vector,9,9,5,4,20,0.8333333333333334
+elementwise_mul,8,8,4,4,8,1.0
+reduction_sum,6,6,2,4,8,1.0
+matmul8x8_vector,514,514,256,258,1024,1.0

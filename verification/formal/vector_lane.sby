@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 1
+[engines]
+smtbmc
+[script]
+read -formal rtl/packages/vegacore_pkg.sv rtl/vector/vector_lane.sv verification/formal/vector_lane_formal.sv
+prep -top vector_lane_formal
+[files]
+rtl/packages/vegacore_pkg.sv
+rtl/vector/vector_lane.sv
+verification/formal/vector_lane_formal.sv

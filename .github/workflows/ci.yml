@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-toolchain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Python regression
+        run: python -m pytest -q verification/tests
+      - name: Build examples
+        run: python scripts/build_examples.py
+      - name: Generate matrix multiply
+        run: python scripts/gen_matmul.py
+      - name: ISA consistency
+        run: python scripts/check_isa_consistency.py
+      - name: Benchmarks
+        run: python scripts/benchmark.py
+      - name: Documentation links
+        run: python scripts/check_links.py
+      - name: Random regression
+        run: python scripts/run_random.py --seed 193724 --count 100
+
+  rtl-smoke:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Icarus and Python test dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          python -m pip install -e '.[dev]'
+      - name: Build program image
+        run: make demos
+      - name: Icarus smoke simulation
+        run: make rtl-test
+      - name: RTL/model differential
+        run: python verification/differential/compare.py

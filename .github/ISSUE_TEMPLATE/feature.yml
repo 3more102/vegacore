@@ -1,0 +1,18 @@
+name: Feature proposal
+description: Propose an ISA, microarchitecture, verification, software, or implementation-flow enhancement
+title: "[FEATURE] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Architectural / verification contract
+      description: Explain expected ISA/model/RTL/test/documentation changes.
+    validations:
+      required: true

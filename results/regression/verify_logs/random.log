@@ -1,0 +1,2 @@
+PASS seed=193724 instructions=105
+$ /opt/pyvenv/bin/python3 scripts/run_random.py --seed 193724 --count 100
