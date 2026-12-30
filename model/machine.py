@@ -76,19 +76,36 @@ class Machine:
     def step(self)->bool:
         ci=self._pick_context()
         if ci is None: return False
-        self.last_ctx=ci; c=self.ctx[ci]
+        c=self.ctx[ci]
         if not 0<=c.pc<len(self.program): raise MachineError(f'PC {c.pc} outside program')
         pc=c.pc; word=self.program[pc]; d=decode(word); op=d['opcode']
         if op not in BY_OPCODE: raise MachineError(f'illegal opcode {op} at PC {pc}')
-        mn,info=BY_OPCODE[op]; c.pc+=1
+        mn,info=BY_OPCODE[op]
+        rd,rs1,rs2=d['rd'],d['rs1'],d['rs2']
+        R=c.regs
+        # Preflight the entire memory instruction before advancing the PC,
+        # counters, scheduling pointer or writing any destination. An invalid
+        # active lane must not leave earlier lanes partially updated.
+        def reg(index:int)->int:
+            return R[index] if index else 0
+        if op in (Opcode.LD,Opcode.ST):
+            address=self._addr(u32(reg(rs1)+d['imm11']))
+        elif op in (Opcode.VLD,Opcode.VST,Opcode.VLDS,Opcode.VSTS):
+            vec=self._v(c,rd)
+            base=reg(rs1)
+            stride=reg(rs2) if op in (Opcode.VLDS,Opcode.VSTS) else 1
+            lane_addresses=[
+                (i,self._addr(u32(base+i*stride))) for i in range(self.lanes)
+                if self._active(c,i,True)
+            ]
+        self.last_ctx=ci; c.pc+=1
         self.stats['cycles']+=1; self.stats['retired']+=1; self.stats['scheduler_issues']+=1
         if info.vector: self.stats['vector_insts']+=1
         else: self.stats['scalar_insts']+=1
         if info.compute:
             self.stats['vector_compute_insts']+=1
             self.stats['active_lane_ops'] += sum(self._active(c,i,info.predicated) for i in range(self.lanes))
-        rd,rs1,rs2=d['rd'],d['rs1'],d['rs2']
-        R=c.regs; R[0]=0
+        R[0]=0
         if op==Opcode.NOP: pass
         elif op==Opcode.HALT: c.halted=True
         elif op==Opcode.MOVI:
@@ -103,22 +120,20 @@ class Machine:
         elif op==Opcode.ADDI:
             if rd: R[rd]=u32(R[rs1]+d['imm11'])
         elif op==Opcode.LD:
-            self.stats['mem_ops']+=1; a=self._addr(u32(R[rs1]+d['imm11']))
-            if rd: R[rd]=self.mem[a]
+            self.stats['mem_ops']+=1
+            if rd: R[rd]=self.mem[address]
         elif op==Opcode.ST:
-            self.stats['mem_ops']+=1; a=self._addr(u32(R[rs1]+d['imm11'])); self.mem[a]=u32(R[rd])
+            self.stats['mem_ops']+=1; self.mem[address]=u32(R[rd])
         elif op in (Opcode.BEQ,Opcode.BNE):
             self.stats['branches']+=1; cond=(R[rd]==R[rs1])
             if (op==Opcode.BEQ and cond) or (op==Opcode.BNE and not cond): c.pc=pc+1+d['imm16']
         elif op==Opcode.JUMP:
             self.stats['branches']+=1; c.pc=d['target26']
         elif op in (Opcode.VLD,Opcode.VST,Opcode.VLDS,Opcode.VSTS):
-            self.stats['mem_ops']+=1; vec=self._v(c,rd); base=R[rs1]; stride=R[rs2] if op in (Opcode.VLDS,Opcode.VSTS) else 1
-            for i in range(self.lanes):
-                if self._active(c,i,True):
-                    a=self._addr(u32(base+i*stride))
-                    if op in (Opcode.VLD,Opcode.VLDS): vec[i]=self.mem[a]
-                    else: self.mem[a]=u32(vec[i])
+            self.stats['mem_ops']+=1
+            for i,a in lane_addresses:
+                if op in (Opcode.VLD,Opcode.VLDS): vec[i]=self.mem[a]
+                else: self.mem[a]=u32(vec[i])
         elif op in (Opcode.VADD,Opcode.VSUB,Opcode.VMUL,Opcode.VMIN,Opcode.VMAX,Opcode.VAND,Opcode.VOR,Opcode.VXOR,Opcode.VSHL,Opcode.VSHR,Opcode.VMAC,Opcode.VSATADD,Opcode.VSATSUB,Opcode.VMINU,Opcode.VMAXU):
             dst=self._v(c,rd); a=self._v(c,rs1); b=self._v(c,rs2)
             for i in range(self.lanes):

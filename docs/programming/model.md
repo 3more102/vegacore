@@ -11,3 +11,5 @@ Run a program:
 ```bash
 python -m vegacore_sim build/vector_add.hex --data build/vector_data.hex --trace
 ```
+
+The reference model validates every active lane address before committing a memory instruction. If an active scalar or vector memory address is outside the scratchpad, it raises `MachineError` without advancing the PC, scheduler position, counters, trace, or memory/destination registers. Inactive vector lanes remain unaccessed. This is a reference-model error contract, not an RTL trap or exception implementation.
