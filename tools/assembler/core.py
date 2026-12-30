@@ -46,13 +46,32 @@ def vreg(tok:str)->int:
 def split_operands(s:str)->list[str]:
     out=[]; cur=''; depth=0
     for ch in s:
-        if ch=='[': depth+=1
-        elif ch==']': depth-=1
+        if ch=='[':
+            if depth:
+                raise AssemblyError('nested operand brackets')
+            depth=1
+        elif ch==']':
+            if not depth:
+                raise AssemblyError('unmatched closing operand bracket')
+            depth=0
         if ch==',' and depth==0:
+            if not cur.strip():
+                raise AssemblyError('empty operand before comma')
             out.append(cur.strip()); cur=''
         else: cur+=ch
-    if cur.strip(): out.append(cur.strip())
+    if depth:
+        raise AssemblyError('unclosed operand bracket')
+    if cur.strip():
+        out.append(cur.strip())
+    elif out:
+        raise AssemblyError('empty operand after trailing comma')
     return out
+
+def _split_operands_at(s:str,filename:str,lineno:int)->list[str]:
+    try:
+        return split_operands(s)
+    except AssemblyError as e:
+        raise AssemblyError(f'{filename}:{lineno}: {e}') from e
 
 def parse_mem(tok:str, symbols:dict[str,int])->tuple[int,int]:
     m=MEM_RE.match(tok.strip())
@@ -130,7 +149,7 @@ def assemble_text(text:str, filename:str='<string>')->AssemblyResult:
         s=strip_comment(line)
         if not s: continue
         if s.lower().startswith('.equ '):
-            body=s[5:].strip(); parts=split_operands(body)
+            body=s[5:].strip(); parts=_split_operands_at(body,filename,lineno)
             if len(parts)!=2: raise AssemblyError(f'{filename}:{lineno}: .equ NAME, value')
             constants[parts[0]]=parse_int(parts[1],{**constants,**symbols}); continue
         if ':' in s:
@@ -141,7 +160,7 @@ def assemble_text(text:str, filename:str='<string>')->AssemblyResult:
             if not s: continue
         if s.lower().startswith('.word '):
             parsed.append((lineno,'.word',[s[6:].strip()],s)); pc+=1; continue
-        parts=s.split(None,1); mn=parts[0]; ops=split_operands(parts[1]) if len(parts)>1 else []
+        parts=s.split(None,1); mn=parts[0]; ops=_split_operands_at(parts[1],filename,lineno) if len(parts)>1 else []
         parsed.append((lineno,mn,ops,s)); pc+=1
     symbols={**constants,**symbols}; words=[]; listing=[]; pc=0
     for lineno,mn,ops,source in parsed:
