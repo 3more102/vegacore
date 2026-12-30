@@ -13,3 +13,5 @@ Verification is layered so that a missing EDA tool is visible rather than silent
 9. **Implementation checks** — Yosys, FPGA, and OpenROAD flows only when the required environment exists.
 
 Measured functional coverage is not claimed. The intended coverpoints are documented in `verification/coverage/coverage_plan.md`.
+
+The standalone banked scratchpad test uses `make banked-rtl-test`. Requests are driven between rising edges and responses sampled after nonblocking updates. The test checks zero-active, masked, conflicting and duplicate-address stores and loads over 68 deterministic transaction pairs. Its `LANES` and `BANKS` parameters can also be overridden by Icarus for additional configurations. These are functional simulation checks, not physical timing results.
