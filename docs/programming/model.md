@@ -11,3 +11,8 @@ Run a program:
 ```bash
 python -m vegacore_sim build/vector_add.hex --data build/vector_data.hex --trace
 ```
+
+Performance-counter `CSRREAD` samples the counts immediately **before**
+the current instruction issues, matching edge-triggered RTL counter updates.
+The read instruction itself is counted afterward; user CSR reads and writes
+retain their ordinary register semantics.

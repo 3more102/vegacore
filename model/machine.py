@@ -81,6 +81,9 @@ class Machine:
         pc=c.pc; word=self.program[pc]; d=decode(word); op=d['opcode']
         if op not in BY_OPCODE: raise MachineError(f'illegal opcode {op} at PC {pc}')
         mn,info=BY_OPCODE[op]; c.pc+=1
+        # RTL captures combinational csr_rdata at the same edge that increments
+        # the counters. Read the previous architectural counts before this issue.
+        csr_read_value = self._csr_read(d['uimm11']) if op == Opcode.CSRREAD else 0
         self.stats['cycles']+=1; self.stats['retired']+=1; self.stats['scheduler_issues']+=1
         if info.vector: self.stats['vector_insts']+=1
         else: self.stats['scalar_insts']+=1
@@ -171,7 +174,7 @@ class Machine:
         elif op==Opcode.VSETVL:
             c.vl=max(0,min(self.lanes,R[rd])); c.mask &= (1<<c.vl)-1 if c.vl<32 else 0xFFFF_FFFF
         elif op==Opcode.CSRREAD:
-            if rd: R[rd]=u32(self._csr_read(d['uimm11']))
+            if rd: R[rd]=u32(csr_read_value)
         elif op==Opcode.CSRWRITE:
             self._csr_write(d['uimm11'],R[rd])
         else: raise MachineError(f'unimplemented opcode {mn}')
