@@ -11,3 +11,7 @@ Run a program:
 ```bash
 python -m vegacore_sim build/vector_add.hex --data build/vector_data.hex --trace
 ```
+
+Program image offsets must be non-negative. Data image loads validate every
+word address before updating memory; an out-of-range or incomplete input
+image leaves the current data memory unchanged.

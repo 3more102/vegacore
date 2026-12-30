@@ -33,6 +33,7 @@ class Machine:
         p=self.program.copy(); mem=self.mem.copy(); lanes=self.lanes; vr=self.vreg_count; c=self.context_count; a=self.active_contexts
         self.__init__(lanes,vr,c,a,len(mem)); self.program=p; self.mem=mem
     def load_program(self, words:Iterable[int], start:int=0):
+        if start<0: raise MachineError(f'program address {start} out of range')
         ws=[u32(x) for x in words]
         if start==0: self.program=ws
         else:
@@ -41,10 +42,13 @@ class Machine:
                 if start+i<len(self.program): self.program[start+i]=w
                 else: self.program.append(w)
     def load_data(self, words:Iterable[int], start:int=0):
+        # Validate the whole image before changing existing memory.
+        ws=[]
         for i,w in enumerate(words):
             a=start+i
             if not 0<=a<len(self.mem): raise MachineError(f'data address {a} out of range')
-            self.mem[a]=u32(w)
+            ws.append(u32(w))
+        if ws: self.mem[start:start+len(ws)]=ws
     def _addr(self,a:int)->int:
         if not 0<=a<len(self.mem): raise MachineError(f'data address {a} out of range')
         return a
