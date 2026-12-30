@@ -68,7 +68,9 @@ def _normalize_pseudo(mn:str, ops:list[str])->tuple[str,list[str]]:
     m=mn.upper()
     if m=='LI': return 'MOVI',ops
     if m=='J': return 'JUMP',ops
-    if m=='CLR': return 'MOVI',[ops[0],'0']
+    if m=='CLR':
+        if len(ops)!=1: raise AssemblyError(f'CLR expects 1 operand, got {len(ops)}')
+        return 'MOVI',[ops[0],'0']
     return m,ops
 
 def _encode_line(mn:str, operands:list[str], pc:int, symbols:dict[str,int])->int:
