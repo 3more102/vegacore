@@ -132,7 +132,10 @@ def assemble_text(text:str, filename:str='<string>')->AssemblyResult:
         if s.lower().startswith('.equ '):
             body=s[5:].strip(); parts=split_operands(body)
             if len(parts)!=2: raise AssemblyError(f'{filename}:{lineno}: .equ NAME, value')
-            constants[parts[0]]=parse_int(parts[1],{**constants,**symbols}); continue
+            name=parts[0]
+            if not re.match(r'^[A-Za-z_]\w*$',name): raise AssemblyError(f'{filename}:{lineno}: invalid constant name {name}')
+            if name in constants or name in symbols: raise AssemblyError(f'{filename}:{lineno}: duplicate symbol {name}')
+            constants[name]=parse_int(parts[1],{**constants,**symbols}); continue
         if ':' in s:
             label,rest=s.split(':',1); label=label.strip()
             if not re.match(r'^[A-Za-z_]\w*$',label): raise AssemblyError(f'{filename}:{lineno}: invalid label {label}')
