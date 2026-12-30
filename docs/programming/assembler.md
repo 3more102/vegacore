@@ -18,3 +18,7 @@ Example:
 ```bash
 python -m vegacore_asm software/examples/saxpy.s -o build/saxpy.hex --listing build/saxpy.lst
 ```
+
+The disassembler emits `.word` for unknown or noncanonical encodings (including
+unused payload bits or out-of-range CSR indices), so reassembling a complete
+disassembled word image preserves its original 32-bit contents.
